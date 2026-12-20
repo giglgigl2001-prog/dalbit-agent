@@ -22,7 +22,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
- * One task at a time, on the phone alone: observe -> ask Claude with the owner's API key -> safety checks -> act -> repeat.
+ * One task at a time, on the phone alone: observe -> ask Claude with the user's API key -> safety checks -> act -> repeat.
  * Every step is reported (status, notification, and aloud through VoiceService when it runs).
  */
 object AgentRunner {
@@ -100,7 +100,7 @@ object AgentRunner {
         }
     }
 
-    // ---------------------------------------------------- owner prompts (blocking; dialog and, for voice tasks, voice)
+    // ---------------------------------------------------- user prompts (blocking; dialog and, for voice tasks, voice)
     @Volatile private var latch: CountDownLatch? = null
     @Volatile private var answerValue: String? = null
     @Volatile var askId = 0; private set
@@ -172,7 +172,7 @@ object AgentRunner {
         ctx.getSystemService(KeyguardManager::class.java).isKeyguardLocked || !ctx.getSystemService(PowerManager::class.java).isInteractive
 
     /**
-     * Wakes the screen and asks the system for its unlock prompt (face, fingerprint or PIN by the owner), then waits up
+     * Wakes the screen and asks the system for its unlock prompt (face, fingerprint or PIN by the user), then waits up
      * to 30 seconds. Started from the accessibility service, which may open activities while the app is in the background.
      */
     private fun unlockAndWait(ctx: Context, voice: Boolean): Boolean {
@@ -240,14 +240,14 @@ object AgentRunner {
                 // Protected screens never leave the phone; the task can still use phone actions or go home.
                 var hidden = ""
                 if (locked) {
-                    hidden = "the phone is locked or its screen is off (the owner may not be touching it); phone actions work, use unlock if the goal needs the screen"
+                    hidden = "the phone is locked or its screen is off (the user may not be touching it); phone actions work, use unlock if the goal needs the screen"
                 } else if (Safety.isDenied(snap.pkg) || snap.pkg == ctx.packageName) {
                     // Dalbit's own screens too: its settings and approvals are changed only by the user's hand.
                     hidden = "protected app (banking, payment, or auth); only phone actions, home and back are allowed"
                 } else if (Safety.screenDenied(screenText)) {
                     hidden = "protected screen (banking, payment, or auth); only phone actions, home and back are allowed"
                 } else if (Safety.needsConsent(snap.pkg) && snap.pkg !in Prefs.consented(ctx)) {
-                    hidden = "messenger or contacts app without the owner's consent; use need_consent if the goal needs this screen"
+                    hidden = "messenger or contacts app without the user's consent; use need_consent if the goal needs this screen"
                 }
 
                 val req = JSONObject()
@@ -301,7 +301,7 @@ object AgentRunner {
                                 result = if (refusedLocked) LOCKED_REFUSAL else "동의하지 않아 멈췄습니다"; break
                             }
                             Prefs.addConsent(ctx, pkg)
-                            outcome = "owner consented; the screen is shown from the next step"
+                            outcome = "user consented; the screen is shown from the next step"
                         }
                     }
                     "ask_user" -> {
@@ -309,7 +309,7 @@ object AgentRunner {
                         val a = ask(ctx, "ask", q, q, voice) ?: run { result = "답이 없어 멈췄습니다"; null } ?: break
                         if (answers.isNotEmpty()) answers.append('\n')
                         answers.append(a.take(500))
-                        outcome = "owner answered"
+                        outcome = "user answered"
                     }
                     "wait" -> Thread.sleep(args.optLong("ms", 1500).coerceIn(300, 8000))
                     "back" -> svc.global(AccessibilityService.GLOBAL_ACTION_BACK)
@@ -335,7 +335,7 @@ object AgentRunner {
                                     if (!svc.type(node, args.optString("text"))) outcome = "typing failed"
                                 } else {
                                     // Paying, deleting and posting always ask; sending a message asks only when the
-                                    // owner turned "보내기 전에 묻기" on.
+                                    // user turned "보내기 전에 묻기" on.
                                     var target: AccessibilityNodeInfo? = node
                                     // A messenger's send goes without asking only when the user's own words asked for
                                     // a message: text on the screen or a web page never authorises it.
@@ -357,7 +357,7 @@ object AgentRunner {
                                             else (if (after.hash == snap.hash) after.nodes[idx] else null) ?: sameNode(after, node)
                                     }
                                     outcome = when {
-                                        target == null -> "could not find the same button after the owner's confirmation; re-observed, nothing pressed"
+                                        target == null -> "could not find the same button after the user's confirmation; re-observed, nothing pressed"
                                         !svc.click(target, long = action == "long_click") -> "click failed"
                                         else -> "ok"
                                     }

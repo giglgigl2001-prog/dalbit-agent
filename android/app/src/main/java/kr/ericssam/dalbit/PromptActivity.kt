@@ -17,7 +17,7 @@ import java.lang.ref.WeakReference
 
 /**
  * Confirm / consent / question card shown while a task runs, also over the lock screen. Answers AgentRunner; for voice
- * tasks the owner may answer aloud instead, and the card then closes by itself.
+ * tasks the user may answer aloud instead, and the card then closes by itself.
  */
 class PromptActivity : Activity() {
     companion object {

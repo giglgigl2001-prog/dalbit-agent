@@ -35,7 +35,7 @@ import org.json.JSONObject
 import java.time.Duration
 
 /**
- * The phone talks to the Claude API itself (official Java SDK) with the owner's key: no PC needed.
+ * The phone talks to the Claude API itself (official Java SDK) with the user's key: no PC needed.
  * Each step is one fresh request (system + tool are cached), like the PC relay, so no thinking blocks are replayed.
  */
 object ClaudeBrain {
@@ -152,7 +152,7 @@ Rules:
                                 "paths",
                                 JsonValue.from(mapOf("type" to "array", "items" to mapOf("type" to "string"), "description" to "file paths relative to phone storage")),
                             )
-                            .putAdditionalProperty("reason", prop("string", "one short Korean sentence for the owner: what you are doing now"))
+                            .putAdditionalProperty("reason", prop("string", "one short Korean sentence for the user: what you are doing now"))
                             .putAdditionalProperty("lesson", prop("string", "optional, with done or fail only: one short Korean sentence to remember on this phone"))
                             .build()
                     )

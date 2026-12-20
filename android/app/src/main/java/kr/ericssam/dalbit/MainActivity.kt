@@ -68,7 +68,7 @@ class MainActivity : Activity() {
     private lateinit var costHint: TextView
     private var hasKey = false
     private var syncing = false
-    /** "필요한 권한 모두 받기": opens the next missing permission screen each time the owner comes back. */
+    /** "필요한 권한 모두 받기": opens the next missing permission screen each time the user comes back. */
     private var permWalk = false
     private val listener: (String) -> Unit = { refresh(); refreshUsage() }
     private val voiceListener: (String) -> Unit = { refreshVoice() }

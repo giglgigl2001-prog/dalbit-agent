@@ -137,7 +137,7 @@ class VoiceService : Service(), RecognitionListener {
             return
         }
         if (Usage.creditsOut(this)) {
-            // "다 쓰면 종료": no listening until the owner tops up and enters the new balance.
+            // Out of credit: no listening until the user tops up and enters the new balance.
             setState("API 잔액이 없어 쉬는 중")
             stopSelf()
             return

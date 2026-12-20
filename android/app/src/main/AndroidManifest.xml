@@ -16,7 +16,7 @@
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
-    <!-- Personal sideloaded build: file tidying and screen brightness on the owner's own phone. -->
+    <!-- Sideloaded build: file tidying and screen brightness on the user's own phone. -->
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
@@ -111,7 +111,7 @@
             android:name=".StopReceiver"
             android:exported="false" />
 
-        <!-- Turns the screen on and shows the system unlock prompt (face/fingerprint/PIN by the owner) -->
+        <!-- Turns the screen on and shows the system unlock prompt (face/fingerprint/PIN by the user) -->
         <activity
             android:name=".UnlockActivity"
             android:excludeFromRecents="true"
@@ -141,7 +141,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Floating assistant button that the owner taps to give phone-automation instructions." />
+                android:value="Floating assistant button that the user taps to give phone-automation instructions." />
         </service>
 
         <!-- Wake word "달빛" (Dalbit): listens also with the screen off unless turned off -->

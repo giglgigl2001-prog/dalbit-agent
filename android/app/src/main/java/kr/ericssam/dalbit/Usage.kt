@@ -9,7 +9,7 @@ import kotlin.math.roundToLong
 
 /**
  * What this phone spent on the Claude API. The API has no balance endpoint, so the "remaining" figure is
- * the console balance the owner typed in, minus what this phone has spent since. Amounts are kept in
+ * the console balance the user typed in, minus what this phone has spent since. Amounts are kept in
  * micro-dollars (Long) so small per-step costs don't round away.
  */
 object Usage {
@@ -93,7 +93,7 @@ object Usage {
         )
     }
 
-    /** The owner typed the balance shown in the Claude console. Spending is counted from now on. */
+    /** The user typed the balance shown in the Claude console. Spending is counted from now on. */
     @Synchronized
     fun setBalance(c: Context, usd: Double?) {
         val e = sp(c).edit()

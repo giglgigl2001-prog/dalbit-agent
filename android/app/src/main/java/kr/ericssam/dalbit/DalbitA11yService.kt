@@ -87,7 +87,7 @@ class DalbitA11yService : AccessibilityService() {
         return Snapshot(root?.packageName?.toString() ?: "", list, map, sig.toString().hashCode())
     }
 
-    /** Root of the app the owner is using (skips our own overlay window). */
+    /** Root of the app the user is using (skips our own overlay window). */
     private fun findAppRoot(): AccessibilityNodeInfo? {
         val mine = packageName
         val active = rootInActiveWindow

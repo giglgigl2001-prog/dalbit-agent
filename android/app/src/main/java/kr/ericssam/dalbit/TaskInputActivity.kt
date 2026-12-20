@@ -147,7 +147,7 @@ class TaskInputActivity : Activity() {
         if (requestCode == 7 && resultCode == RESULT_OK) {
             val said = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() ?: return
             input.setText(said); input.setSelection(said.length)
-            // Spoken instructions start right away: no need to press 시작 (owner 12-20).
+            // Spoken instructions start right away: no need to press 시작.
             if (said.isNotBlank()) input.postDelayed({ go() }, 250)
         }
     }

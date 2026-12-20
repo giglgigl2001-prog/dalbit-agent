@@ -30,7 +30,7 @@ object PhoneTools {
         "device_info", "flashlight", "volume", "brightness", "set_alarm", "set_timer", "open_url", "media",
         "notifications_list", "notifications_clear", "files_list", "files_move", "files_trash",
     )
-    /** These show file names (the owner's data) to the model: ask once, like messenger screens. */
+    /** These show file names (the user's data) to the model: ask once, like messenger screens. */
     val FILE_ACTIONS = setOf("files_list", "files_move", "files_trash")
     const val TRASH = "Dalbit_휴지통"
 
