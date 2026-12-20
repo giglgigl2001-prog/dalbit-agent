@@ -61,7 +61,8 @@ Protected apps and screens, chat, SMS and contacts screens and file lists you ha
 
 1. **Install the APK** from [Releases](https://github.com/giglgigl2001-prog/dalbit-agent/releases), or build it yourself (see [Build from source](#build-from-source)).
    *Android asks you to allow installs from the app you downloaded it with (a browser or file manager); allow it for this install. On Samsung Galaxy phones, if the install is still blocked, turn off `Settings → Security and privacy → Auto Blocker` for a moment.*
-   *Release APKs are signed with the certificate whose SHA-256 is `6e11cbe91ab141a44c5074bad3a36b3192fb533a3f4b707ec0f75ba310c13afa` (check with `apksigner verify --print-certs`). Each release also lists the SHA-256 of the APK file itself.*
+   *Release APKs are signed with the certificate whose SHA-256 is `551e4e62a5ae90996170e4b1175665f6d78311c8a421b5a9867cd037be2429c6` (check with `apksigner verify --print-certs`). Each release also lists the SHA-256 of the APK file itself.*
+   *Release 2.0.2 and later are signed with a new key. If you installed 2.0.1, uninstall it before installing a newer release (Android refuses an update signed with a different key), then paste your API key again.*
 2. **Grant permissions.** Tap **필요한 권한 모두 받기** (get all permissions) on the first screen, and the permission screens open one by one.
    - If the accessibility switch (`Dalbit 화면 조작`) is greyed out: open `Settings → Apps → Dalbit → ⋮ (top right) → Allow restricted settings`, then turn it on again.
    - Optional permissions: microphone (calling Dalbit by voice), display over other apps (floating button), notification access (tidying notifications), all files access (tidying folders), modify system settings (brightness), no battery restrictions (reliable listening with the screen off).
