@@ -99,7 +99,7 @@ storePassword=YOUR_STORE_PASSWORD
 keyPassword=YOUR_KEY_PASSWORD
 ```
 
-On Windows, `android\build-release.ps1 -Keystore <path to .jks>` does all of this. It creates the keystore if it does not exist, asks for the password without showing it, and builds `Dalbit-<version>.apk` with its SHA-256 checksum. The password is never written to a file.
+On Windows, `powershell -NoProfile -ExecutionPolicy Bypass -File android\build-release.ps1 -Keystore <path to .jks>` does all of this. `-ExecutionPolicy Bypass` applies to this one run only, so PowerShell's script policy does not block it. It creates the keystore if it does not exist, asks for the password without showing it, and builds `Dalbit-<version>.apk` with its SHA-256 checksum. The password is never written to a file.
 
 ## License
 

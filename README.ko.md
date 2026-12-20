@@ -97,7 +97,7 @@ storePassword=YOUR_STORE_PASSWORD
 keyPassword=YOUR_KEY_PASSWORD
 ```
 
-Windows에서는 `android\build-release.ps1 -Keystore <.jks 경로>`가 이 과정을 한 번에 합니다. 서명 키가 없으면 새로 만들고, 비밀번호를 화면에 보이지 않게 받아 `Dalbit-<버전>.apk`와 SHA-256 체크섬을 만듭니다. 비밀번호는 파일에 저장하지 않습니다.
+Windows에서는 `powershell -NoProfile -ExecutionPolicy Bypass -File android\build-release.ps1 -Keystore <.jks 경로>`가 이 과정을 한 번에 합니다. `-ExecutionPolicy Bypass`는 이번 실행에만 적용되므로 PowerShell 스크립트 실행 정책에 막히지 않습니다. 서명 키가 없으면 새로 만들고, 비밀번호를 화면에 보이지 않게 받아 `Dalbit-<버전>.apk`와 SHA-256 체크섬을 만듭니다. 비밀번호는 파일에 저장하지 않습니다.
 
 ## 라이선스
 

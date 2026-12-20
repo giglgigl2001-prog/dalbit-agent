@@ -39,6 +39,11 @@ if ($new) {
 }
 $env:DALBIT_STORE_PASSWORD = $pw
 $pw = $null
+# A DALBIT_KEY_PASSWORD left over in this shell would win over the store password in Gradle. The keystores
+# this script makes are PKCS12, where the key password is the store password, so clear it for the build
+# and put any earlier value back at the end.
+$prevKeyPw = $env:DALBIT_KEY_PASSWORD
+Remove-Item Env:DALBIT_KEY_PASSWORD -ErrorAction SilentlyContinue
 
 try {
     if ($new) {
@@ -58,6 +63,8 @@ try {
     } finally { Pop-Location }
 } finally {
     Remove-Item Env:DALBIT_STORE_PASSWORD -ErrorAction SilentlyContinue
+    if ($null -ne $prevKeyPw) { $env:DALBIT_KEY_PASSWORD = $prevKeyPw }
+    $prevKeyPw = $null
 }
 
 $apk = Join-Path $android "app\build\outputs\apk\release\app-release.apk"
@@ -76,5 +83,15 @@ $apksigner = Get-ChildItem -Path (Join-Path $sdk "build-tools") -Filter apksigne
 Write-Host ""
 Write-Host "Signed APK : $out"
 Write-Host "SHA-256    : $sha"
-if ($apksigner) { & $apksigner.FullName verify --print-certs $out | Select-String -Pattern "SHA-256|Signer #1 certificate DN" }
+if (-not $apksigner) {
+    Write-Warning "apksigner was not found under $sdk\build-tools, so the signature was NOT checked. Run 'apksigner verify --print-certs' on the APK before you publish it."
+    exit 1
+}
+# stdout only: on Windows PowerShell 5.1, 2>&1 on a native tool turns its warnings into terminating errors here.
+$check = @(& $apksigner.FullName verify --print-certs $out)
+if ($LASTEXITCODE -ne 0 -or -not ($check -match "certificate SHA-256")) {
+    $check | ForEach-Object { Write-Host $_ }
+    throw "apksigner did not accept the signature of $out. Do not publish this APK."
+}
+$check | Where-Object { $_ -match "certificate (DN|SHA-256)" } | ForEach-Object { Write-Host $_ }
 Write-Host "Done. Keep the keystore and its password backed up."

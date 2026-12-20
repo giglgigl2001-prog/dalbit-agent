@@ -11,7 +11,8 @@ plugins {
 // at build time instead (DALBIT_KEY_PASSWORD defaults to the store password, as in PKCS12 keystores).
 val signing = Properties().apply {
     val f = rootProject.file("keystore.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
+    // Read as UTF-8: the plain InputStream overload decodes ISO-8859-1 and garbles non-ASCII paths.
+    if (f.exists()) f.reader(Charsets.UTF_8).use { load(it) }
 }
 
 android {
@@ -30,10 +31,11 @@ android {
         if (signing.getProperty("storeFile") != null) {
             create("release") {
                 storeFile = file(signing.getProperty("storeFile"))
-                val storePw = signing.getProperty("storePassword") ?: System.getenv("DALBIT_STORE_PASSWORD")
+                val storePw = signing.getProperty("storePassword")?.ifBlank { null } ?: System.getenv("DALBIT_STORE_PASSWORD")
                 storePassword = storePw
                 keyAlias = signing.getProperty("keyAlias")
-                keyPassword = signing.getProperty("keyPassword") ?: System.getenv("DALBIT_KEY_PASSWORD") ?: storePw
+                keyPassword = signing.getProperty("keyPassword")?.ifBlank { null }
+                    ?: System.getenv("DALBIT_KEY_PASSWORD")?.ifBlank { null } ?: storePw
             }
         }
     }
