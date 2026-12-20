@@ -61,6 +61,7 @@ Protected apps and screens, chat, SMS and contacts screens and file lists you ha
 
 1. **Install the APK** from [Releases](https://github.com/giglgigl2001-prog/dalbit-agent/releases), or build it yourself (see [Build from source](#build-from-source)).
    *Android asks you to allow installs from the app you downloaded it with (a browser or file manager); allow it for this install. On Samsung Galaxy phones, if the install is still blocked, turn off `Settings → Security and privacy → Auto Blocker` for a moment.*
+   *Release APKs are signed with the certificate whose SHA-256 is `6e11cbe91ab141a44c5074bad3a36b3192fb533a3f4b707ec0f75ba310c13afa` (check with `apksigner verify --print-certs`). Each release also lists the SHA-256 of the APK file itself.*
 2. **Grant permissions.** Tap **필요한 권한 모두 받기** (get all permissions) on the first screen, and the permission screens open one by one.
    - If the accessibility switch (`Dalbit 화면 조작`) is greyed out: open `Settings → Apps → Dalbit → ⋮ (top right) → Allow restricted settings`, then turn it on again.
    - Optional permissions: microphone (calling Dalbit by voice), display over other apps (floating button), notification access (tidying notifications), all files access (tidying folders), modify system settings (brightness), no battery restrictions (reliable listening with the screen off).
@@ -92,10 +93,13 @@ Release signing is read from `android/keystore.properties`, which is never commi
 
 ```properties
 storeFile=/safe/path/dalbit-release.jks
-storePassword=YOUR_STORE_PASSWORD
 keyAlias=dalbit
+# optional: leave these two out to read DALBIT_STORE_PASSWORD / DALBIT_KEY_PASSWORD from the environment
+storePassword=YOUR_STORE_PASSWORD
 keyPassword=YOUR_KEY_PASSWORD
 ```
+
+On Windows, `android\build-release.ps1 -Keystore <path to .jks>` does all of this. It creates the keystore if it does not exist, asks for the password without showing it, and builds `Dalbit-<version>.apk` with its SHA-256 checksum. The password is never written to a file.
 
 ## License
 

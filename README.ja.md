@@ -61,6 +61,7 @@ Dalbit は、Android スマートフォンの中だけで動く音声 AI アシ�
 
 1. **APK をインストール**：[Releases](https://github.com/giglgigl2001-prog/dalbit-agent/releases) からダウンロードしてインストールします（[ソースからビルド](#ソースからビルド) することもできます）。
    *Android が「提供元不明のアプリのインストール」を許可するか聞いてきたら、ダウンロードに使ったアプリ（ブラウザやファイル管理アプリ）に許可してください。Samsung Galaxy でそれでもブロックされる場合は、`設定 → セキュリティとプライバシー → 自動ブロッカー` を一時的にオフにしてください。*
+   *Releases の APK は、SHA-256 が `6e11cbe91ab141a44c5074bad3a36b3192fb533a3f4b707ec0f75ba310c13afa` の証明書で署名されています（`apksigner verify --print-certs` で確認できます）。リリースごとに APK ファイル自体の SHA-256 も載せています。*
 2. **権限を許可**：最初の画面の **필요한 권한 모두 받기**（必要な権限をまとめて許可）をタップすると、権限の画面が順番に開きます。
    - ユーザー補助（`Dalbit 화면 조작`）がグレーで選べない場合は、`設定 → アプリ → Dalbit → 右上の ⋮ → 制限付き設定を許可` をタップしてから、もう一度オンにしてください。
    - 任意の権限：マイク（音声での呼び出し）、ほかのアプリの上に表示（フローティングボタン）、通知へのアクセス（通知の整理）、すべてのファイルへのアクセス（フォルダーの整理）、システム設定の変更（画面の明るさ）、バッテリーの制限なし（画面オフでも安定して聞き取る）。
@@ -92,10 +93,13 @@ cd android
 
 ```properties
 storeFile=/安全な/パス/dalbit-release.jks
-storePassword=YOUR_STORE_PASSWORD
 keyAlias=dalbit
+# 任意：下の 2 行を省くと、環境変数 DALBIT_STORE_PASSWORD / DALBIT_KEY_PASSWORD から読み込みます
+storePassword=YOUR_STORE_PASSWORD
 keyPassword=YOUR_KEY_PASSWORD
 ```
+
+Windows では `android\build-release.ps1 -Keystore <.jks のパス>` がこの手順をまとめて行います。署名キーがなければ新しく作り、パスワードを画面に表示せずに受け取って、`Dalbit-<バージョン>.apk` と SHA-256 チェックサムを作ります。パスワードはファイルに保存しません。
 
 ## ライセンス
 

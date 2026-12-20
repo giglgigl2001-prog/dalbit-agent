@@ -59,6 +59,7 @@
 
 1. **APK 설치**: [Releases](https://github.com/giglgigl2001-prog/dalbit-agent/releases)에서 받아 설치합니다. 직접 빌드해도 됩니다([직접 빌드](#직접-빌드) 참고).
    *안드로이드가 '출처를 알 수 없는 앱 설치'를 허용할지 물으면 내려받은 앱(브라우저나 파일 관리자)에 허용해 주세요. 삼성 갤럭시에서 그래도 설치가 막히면 `설정 → 보안 및 개인정보 보호 → 자동 차단기`를 잠시 끄세요.*
+   *Releases의 APK는 SHA-256이 `6e11cbe91ab141a44c5074bad3a36b3192fb533a3f4b707ec0f75ba310c13afa`인 인증서로 서명되어 있습니다(`apksigner verify --print-certs`로 확인). 릴리스마다 APK 파일 자체의 SHA-256도 함께 적습니다.*
 2. **권한 허용**: 첫 화면의 **필요한 권한 모두 받기**를 누르면 권한 화면이 차례로 열립니다.
    - 접근성(`Dalbit 화면 조작`)이 회색으로 막혀 있으면 `설정 → 애플리케이션 → Dalbit → 오른쪽 위 ⋮ → 제한된 설정 허용`을 누른 뒤 다시 켜세요.
    - 선택 권한: 마이크(음성 호출), 다른 앱 위에 표시(떠 있는 버튼), 알림 읽기(알림 정리), 모든 파일 접근(폴더 정리), 시스템 설정 변경(화면 밝기), 배터리 제한 없음(화면이 꺼져 있을 때도 안정적으로 듣기).
@@ -90,10 +91,13 @@ cd android
 
 ```properties
 storeFile=/안전한/경로/dalbit-release.jks
-storePassword=YOUR_STORE_PASSWORD
 keyAlias=dalbit
+# 선택: 아래 두 줄을 빼면 환경 변수 DALBIT_STORE_PASSWORD / DALBIT_KEY_PASSWORD에서 읽습니다
+storePassword=YOUR_STORE_PASSWORD
 keyPassword=YOUR_KEY_PASSWORD
 ```
+
+Windows에서는 `android\build-release.ps1 -Keystore <.jks 경로>`가 이 과정을 한 번에 합니다. 서명 키가 없으면 새로 만들고, 비밀번호를 화면에 보이지 않게 받아 `Dalbit-<버전>.apk`와 SHA-256 체크섬을 만듭니다. 비밀번호는 파일에 저장하지 않습니다.
 
 ## 라이선스
 

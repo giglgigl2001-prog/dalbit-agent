@@ -6,7 +6,9 @@ plugins {
 }
 
 // Release signing comes from android/keystore.properties (git-ignored), never from this file.
-// storeFile=/path/to/release.jks  storePassword=...  keyAlias=...  keyPassword=...
+// storeFile=/path/to/release.jks  keyAlias=...  and optionally storePassword=...  keyPassword=...
+// Leave the passwords out of the file to read them from DALBIT_STORE_PASSWORD / DALBIT_KEY_PASSWORD
+// at build time instead (DALBIT_KEY_PASSWORD defaults to the store password, as in PKCS12 keystores).
 val signing = Properties().apply {
     val f = rootProject.file("keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -28,9 +30,10 @@ android {
         if (signing.getProperty("storeFile") != null) {
             create("release") {
                 storeFile = file(signing.getProperty("storeFile"))
-                storePassword = signing.getProperty("storePassword")
+                val storePw = signing.getProperty("storePassword") ?: System.getenv("DALBIT_STORE_PASSWORD")
+                storePassword = storePw
                 keyAlias = signing.getProperty("keyAlias")
-                keyPassword = signing.getProperty("keyPassword")
+                keyPassword = signing.getProperty("keyPassword") ?: System.getenv("DALBIT_KEY_PASSWORD") ?: storePw
             }
         }
     }
