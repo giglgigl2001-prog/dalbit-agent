@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dalbit</string>
+    <string name="share_label">Dalbit에게 시키기</string>
+    <string name="process_text_label">Dalbit에게 시키기</string>
+    <string name="a11y_label">Dalbit 화면 조작</string>
+    <string name="a11y_desc">Dalbit이 사용자 지시에 따라 화면 내용을 읽고 누르거나 입력합니다. 화면 내용은 이 휴대폰에서 Claude API로 바로 전달되고, PC를 거치지 않습니다. 은행·결제·인증 앱의 화면은 보내지 않고 비밀번호 칸은 조작하지 않습니다.</string>
+    <string name="notif_label">Dalbit 알림 정리</string>
+</resources>
